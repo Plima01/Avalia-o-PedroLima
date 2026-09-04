@@ -1,70 +1,36 @@
-const corEquipamento = document.getElementById('corEquipamento');
-        corEquipamento.addEventListener('input', (event) => {
-            document.body.style.backgroundColor = event.target.value;
-        });
-const btnLigar = document.getElementById('btnLigar');
-        const btnDesligar = document.getElementById('btnDesligar');
-        const btnResetar = document.getElementById('btnResetar');
-        const statusText = document.getElementById('statusText');
-        const colorInput = document.getElementById('corEquipamento');
-        const body = document.body;
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarefa 01 - Controle do Equipamento</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-        let ligado = false;
+    <main class="container">
+        <header>
+            <h1>Controle do Equipamento</h1>
+            <p>Desenvolva a interface solicitada na avaliação.</p>
+        </header>
 
-        function mudarStatus() {
-            if (ligado === true) {
-                statusText.textContent = 'Ligado';
-            } else {
-                statusText.textContent = 'Desligado';
-            }
-        }
+        <section id="controle" class="card">
+            <div id="status" class="status">
+                <h2>Status: <span id="statusText">Desligado</span></h2>
+            </div>
 
-        function mudarCor() {
-            if (ligado === true && colorInput) {
-                body.style.backgroundColor = colorInput.value;
-            } else {
-                body.style.backgroundColor = '#ffffff';
-            }
-        }
+            <div class="controles">
+                <button id="btnLigarDesligar" class="Cbtnligar">Ligar</button>
+                <button id="btnResetar" class="Cbtnresetar">Resetar Tudo</button>
+            </div>
 
+            <div class="color-seletor">
+                <label for="corEquipamento">Escolha a cor do equipamento:</label>
+                <input type="color" id="corEquipamento" value="#4CAF50">
+            </div>
+        </section>
+    </main>
 
-        
-        function ligarEquipamento() {
-            ligado = true;
-            mudarStatus();
-            mudarCor();
-        }
-
-        function desligarEquipamento() {
-            ligado = false;
-            mudarStatus();
-            mudarCor();
-        }
-
-        function resetarEquipamento() {
-            ligado = false;
-            mudarStatus();
-            body.style.backgroundColor = '#ffffff';
-
-            if (colorInput) {
-                colorInput.value = '#4CAF50';
-            }
-        }
-
-        if (btnLigar) {
-            btnLigar.addEventListener('click', ligarEquipamento);
-        }
-
-        if (btnDesligar) {
-            btnDesligar.addEventListener('click', desligarEquipamento);
-        }
-
-        if (btnResetar) {
-            btnResetar.addEventListener('click', resetarEquipamento);
-        }
-
-        if (colorInput) {
-            colorInput.addEventListener('input', function () {
-                mudarCor();
-            });
-        }
+    <script src="Script.js"></script>
+</body>
+</html>
