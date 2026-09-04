@@ -1,36 +1,75 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tarefa 01 - Controle do Equipamento</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+const btnLigarDesligar = document.getElementById('btnLigarDesligar');
+const btnResetar = document.getElementById('btnResetar');
+const statusText = document.getElementById('statusText');
+const colorInput = document.getElementById('corEquipamento');
+const body = document.body;
 
-    <main class="container">
-        <header>
-            <h1>Controle do Equipamento</h1>
-            <p>Desenvolva a interface solicitada na avaliação.</p>
-        </header>
+let ligado = false;
 
-        <section id="controle" class="card">
-            <div id="status" class="status">
-                <h2>Status: <span id="statusText">Desligado</span></h2>
-            </div>
 
-            <div class="controles">
-                <button id="btnLigarDesligar" class="Cbtnligar">Ligar</button>
-                <button id="btnResetar" class="Cbtnresetar">Resetar Tudo</button>
-            </div>
+// Altera o texto do status
+function mudarStatus() {
+    if (ligado === true) {
+        statusText.textContent = 'Ligado';
+        btnLigarDesligar.textContent = 'Desligar';
 
-            <div class="color-seletor">
-                <label for="corEquipamento">Escolha a cor do equipamento:</label>
-                <input type="color" id="corEquipamento" value="#4CAF50">
-            </div>
-        </section>
-    </main>
+        btnLigarDesligar.classList.remove('Cbtnligar');
+        btnLigarDesligar.classList.add('Cbtndesligar');
 
-    <script src="Script.js"></script>
-</body>
-</html>
+    } else {
+        statusText.textContent = 'Desligado';
+        btnLigarDesligar.textContent = 'Ligar';
+
+        btnLigarDesligar.classList.remove('Cbtndesligar');
+        btnLigarDesligar.classList.add('Cbtnligar');
+    }
+}
+
+
+// Altera a cor do fundo
+function mudarCor() {
+    if (ligado === true && colorInput) {
+        body.style.backgroundColor = colorInput.value;
+    } else {
+        body.style.backgroundColor = '#ffffff';
+    }
+}
+
+
+// Liga ou desliga o equipamento
+function alternarEquipamento() {
+    ligado = !ligado;
+
+    mudarStatus();
+    mudarCor();
+}
+
+
+function resetarEquipamento() {
+    // Reseta somente a cor
+    body.style.backgroundColor = '#ffffff';
+
+    if (colorInput) {
+        colorInput.value = '#4CAF50';
+    }
+}
+
+
+// Botão único Ligar/Desligar
+if (btnLigarDesligar) {
+    btnLigarDesligar.addEventListener('click', alternarEquipamento);
+}
+
+
+// Botão Resetar
+if (btnResetar) {
+    btnResetar.addEventListener('click', resetarEquipamento);
+}
+
+
+// Escolha da cor
+if (colorInput) {
+    colorInput.addEventListener('input', function () {
+        mudarCor();
+    });
+}
